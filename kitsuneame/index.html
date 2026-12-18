@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ae2f1b'/%3E%3Cpath d='M11 10L25 22Q32 19 39 22L53 10L49 36L32 55L15 36Z' fill='%23fff1cb'/%3E%3Cpath d='M17 29Q23 36 29 35Q21 38 17 29M47 29Q41 36 35 35Q43 38 47 29M27 44H37L32 49Z' fill='%232c2022'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta property="og:title" content="狐雨 ｜ パリィ＆スラッシュ 3D">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sny0.com/parry-and-slash-3d/kitsuneame/">
+<meta property="og:image" content="https://sny0.com/parry-and-slash-3d/kitsuneame/title.png">
+<meta property="og:description" content="旅人の笠に、鈴が鳴る。霧の橋から天鯨の泳ぐ雲海へ。拍に合わせて弾き、墨と金の一閃を放て。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="狐面の剣士が霧の橋を駆ける和風リズムアクション。タップで弾き、フリックで斬る。霧渡りの橋、天鯨の雲海、天喰獣カグラの三章。">
+<title>狐雨 ｜ パリィ＆スラッシュ 3D</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+body,html{margin:0;overflow:hidden;position:fixed;inset:0;background:#101319;color:#fff1cb;font-family:"Yu Mincho",YuMincho,"Hiragino Mincho ProN",serif;overscroll-behavior:none}
+#safe{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;place-items:center}
+main{position:absolute;overflow:hidden;transform-origin:center;background:#17191c}
+canvas{display:block;width:100%;height:100%;outline:none}
+#boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 43% 29%,#30434599,transparent 65%),linear-gradient(155deg,#1a2728,#0e1017 74%);font-size:clamp(10px,2.3vmin,26px)}
+#boot:before,#boot:after{content:"";position:absolute;inset:4%;border-top:1px solid #cfb07847;border-bottom:1px solid #cfb07847;pointer-events:none}
+#boot:after{inset:4.8% 6%;opacity:.48}
+#boot svg{height:5em;margin-bottom:1.25em}
+b{font-size:3.6em;letter-spacing:.21em;padding-left:.21em;font-weight:600}
+#roman{font:normal .79em Georgia,serif;letter-spacing:.43em;padding-left:.43em;margin-top:.59em;color:#e8c78a}
+small{margin:1.35em 0;letter-spacing:.19em;font-family:"Yu Gothic",YuGothic,system-ui,sans-serif}
+#track{width:15em;max-width:72%;height:2px;background:#524b40;margin:2.7em 0 0}
+#progress{position:relative;width:2%;height:100%;background:#eaca83;box-shadow:0 0 8px #a76b3d}
+#progress:after{content:"";position:absolute;right:-.2em;top:50%;width:.47em;height:.47em;transform:translateY(-50%) rotate(45deg);background:#ffe5a1}
+button{background:#802219;color:#fff1cb;border:1px solid #d7b785;font:inherit;padding:.6em 1.2em;cursor:pointer}
+#full{position:absolute;right:1.3%;bottom:2.2%;border:0;padding:0;width:10%;max-width:10vh;aspect-ratio:1;background:none;opacity:.75}
+#full svg{width:53%;height:53%;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="safe"><main id="frame">
+<canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="狐雨　横持ちでタップして弾き、フリックで斬る"></canvas>
+<button id="full" aria-label="全画面切り替え" hidden><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 12V3H12M20 3H29V12M3 20V29H12M20 29H29V20"/></svg></button>
+<div id="boot">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<circle cx="50" cy="50" r="47" fill="#b3351d"/><circle cx="50" cy="50" r="43" fill="none" stroke="#e4a558" stroke-width=".8"/>
+<path d="M16 13Q35 23 40 34Q50 30 60 34Q65 23 84 13Q84 29 77 48C76 68 60 71 56 81Q50 88 44 81C40 71 24 68 23 48Q16 29 16 13" fill="#fff0cd"/>
+<path fill="#2d2020" d="M27 44Q35 51 45 53Q33 56 27 44M73 44Q65 51 55 53Q67 56 73 44M43 70Q50 68 57 70L50 77Z"/>
+<path fill="#ae3019" d="M22 22Q35 30 35 35L29 38Z M78 22Q65 30 65 35L71 38Z M27 51Q32 57 42 58L33 59Z M73 51Q68 57 58 58L67 59Z M50 34L54 41L50 48L46 41Z"/>
+</svg>
+<b>狐雨</b><span id="roman">KITSUNEAME</span>
+<div id="track"><div id="progress"></div></div><small id="status" role="status">読み込み中</small><button hidden id="reload" onclick="location.reload()">再読み込み</button></div>
+</main></div>
+<script>
+const el=id=>document.getElementById(id),canvas=el('unity-canvas'),frame=el('frame'),safe=el('safe');
+let turned=false,pointer=null;
+function fit(){
+ const w=safe.clientWidth,h=safe.clientHeight;
+ turned=h>w;
+ const x=turned?h:w,y=turned?w:h;
+ frame.style.width=Math.min(x,2.5*y)+'px';
+ frame.style.height=Math.min(y,x*.75)+'px';
+ frame.style.transform=turned?'rotate(90deg)':'none';
+ // WebGL's default resize uses the rotated client rect. Use unrotated
+ // dimensions so portrait-locked browsers get the same camera and hit areas.
+ const ratio=Math.min(devicePixelRatio||1,2,1920/Math.max(1,frame.clientWidth));
+ const cw=Math.round(frame.clientWidth*ratio),ch=Math.round(frame.clientHeight*ratio);
+ if(cw && ch && (canvas.width!==cw || canvas.height!==ch)){
+  canvas.width=cw;canvas.height=ch;
+ }
+ el('full').style.width=(Math.min(y,x*.75)*.115)+'px';
+}
+fit(); new ResizeObserver(fit).observe(safe);
+const q=window.nightInput=[];
+function push(type,x=0,y=0,stamp=performance.now()) {
+ // Keep the first move over the flick threshold, even on a slow frame.
+ // Reserve space for up and cancel under high-frequency pointer input.
+ if(type===2 && q.length>=59)return;
+ if(q.length<64)q.push([type,x,y,stamp]);
+}
+function point(e,kind){
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ push(kind,turned?y:x,turned?1-x:y,e.timeStamp);
+}
+canvas.onpointerdown=e=>{
+ e.preventDefault(); if(pointer!==null||e.button!==0)return;
+ pointer=e.pointerId;canvas.setPointerCapture(pointer);canvas.focus({preventScroll:true});point(e,1);
+};
+canvas.onpointermove=e=>{if(pointer===e.pointerId)point(e,2)};
+canvas.onpointerup=e=>{if(pointer===e.pointerId){point(e,3);pointer=null}};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(pointer===e.pointerId){push(4);pointer=null}};
+document.oncontextmenu=e=>e.preventDefault();
+function pause(){pointer=null;q.length=0;push(5)}
+window.addEventListener('blur',pause);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const keys={Space:6,Escape:8,KeyP:8,ArrowRight:9,ArrowUp:10,ArrowLeft:11,ArrowDown:12,Enter:13};
+document.addEventListener('keydown',e=>{if(keys[e.code]){e.preventDefault();if(!e.repeat)push(keys[e.code],0,0,e.timeStamp)}});
+document.addEventListener('keyup',e=>{if(e.code==='Space')push(7,0,0,e.timeStamp)});
+el('full').onclick=async()=>{
+ try {
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else {await document.documentElement.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});}
+ }catch(e){console.warn(e)}
+};
+function fail(e){
+ console.error(e);el('status').textContent='起動できませんでした。別のブラウザでもお試しください。';
+ el('reload').hidden=false;
+}
+window.nightReady=()=>{
+ el('boot').style.display='none';
+ el('full').hidden=!document.fullscreenEnabled;
+};
+</script>
+<script src="Build/3cfb4bd724db7d2f186f5a029336206e.loader.js" onerror="fail('loader')"></script>
+<script>
+if(typeof createUnityInstance==='function'){
+ const config={
+  dataUrl:"Build/780c55e13cdede0a74d59a49d2eac0be.data.unityweb",
+  frameworkUrl:"Build/3929a405aa0938346f73b8d3fc2ad1f3.framework.js.unityweb",
+  codeUrl:"Build/568d15132a35e1d93c1bc5621c693d8f.wasm.unityweb",
+  streamingAssetsUrl:"StreamingAssets",companyName:"sny0",productName:"Parry and Slash 3D",productVersion:"1.1.0",
+  matchWebGLToCanvasSize:false,
+  showBanner:(msg,type)=>type==='error'?fail(msg):console.warn(msg)
+ };
+ createUnityInstance(canvas,config,p=>{
+  el('progress').style.width=Math.max(2,p*100)+'%';
+  el('status').textContent=p===1?'起動中':'読み込み中　'+Math.round(100*p)+'%';
+ }).catch(fail)
+}
+</script>
+</body></html>
