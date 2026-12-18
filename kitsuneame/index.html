@@ -8,12 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sny0.com/parry-and-slash-3d/kitsuneame/">
 <meta property="og:image" content="https://sny0.com/parry-and-slash-3d/kitsuneame/title.png">
-<meta property="og:description" content="旅人の笠に、鈴が鳴る。霧の橋から天鯨の泳ぐ雲海へ。拍に合わせて弾き、墨と金の一閃を放て。">
+<meta property="og:description" content="旅人の笠に、鈴が鳴る。霧の橋から天鯨の泳ぐ雲海へ。敵の一撃を弾き、墨と金の一閃を放て。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17191c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="狐面の剣士が霧の橋を駆ける和風リズムアクション。タップで弾き、フリックで斬る。霧渡りの橋、天鯨の雲海、天喰獣カグラの三章。">
+<meta name="description" content="狐面の剣士が霧の橋を駆ける横スクロール剣戟アクション。タップで弾き、フリックで斬る。霧渡りの橋、天鯨の雲海、天喰獣カグラの三章。">
 <title>狐雨 ｜ パリィ＆スラッシュ 3D</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
@@ -105,19 +105,20 @@ function fail(e){
  console.error(e);el('status').textContent='起動できませんでした。別のブラウザでもお試しください。';
  el('reload').hidden=false;
 }
+window.nightPlaying=active=>{el('full').hidden=active||!document.fullscreenEnabled};
 window.nightReady=()=>{
  el('boot').style.display='none';
  el('full').hidden=!document.fullscreenEnabled;
 };
 </script>
-<script src="Build/3cfb4bd724db7d2f186f5a029336206e.loader.js" onerror="fail('loader')"></script>
+<script src="Build/bc627a963c1b0e4f4f1a96666cd7ed86.loader.js" onerror="fail('loader')"></script>
 <script>
 if(typeof createUnityInstance==='function'){
  const config={
-  dataUrl:"Build/780c55e13cdede0a74d59a49d2eac0be.data.unityweb",
-  frameworkUrl:"Build/3929a405aa0938346f73b8d3fc2ad1f3.framework.js.unityweb",
-  codeUrl:"Build/568d15132a35e1d93c1bc5621c693d8f.wasm.unityweb",
-  streamingAssetsUrl:"StreamingAssets",companyName:"sny0",productName:"Parry and Slash 3D",productVersion:"1.1.0",
+  dataUrl:"Build/982b9c8e12d7a88d804fa3b23de5a4b8.data.unityweb",
+  frameworkUrl:"Build/4324b3e82824680da0673a405e106c9f.framework.js.unityweb",
+  codeUrl:"Build/0b0f448ddb0a55dcc517dd640c944762.wasm.unityweb",
+  streamingAssetsUrl:"StreamingAssets",companyName:"sny0",productName:"Parry and Slash 3D",productVersion:"1.2.0",
   matchWebGLToCanvasSize:false,
   showBanner:(msg,type)=>type==='error'?fail(msg):console.warn(msg)
  };
