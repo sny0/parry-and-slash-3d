@@ -1,6 +1,6 @@
 # パリィ＆スラッシュ 3D　狐雨（きつねあめ）
 
-**[ブラウザで遊ぶ](https://sny0.com/parry-and-slash-3d/kitsuneame/)**　｜　[梟と一騎打ち](https://sny0.com/parry-and-slash-3d/kitsuneame/?duel=owl)　｜　[天鯨の鎖](https://sny0.com/parry-and-slash-3d/kitsuneame/?duel=whale)　｜　スマホ横持ち・PC対応
+**[ブラウザで遊ぶ](https://sny0.com/parry-and-slash-3d/kitsuneame/)**　｜　[剣士の演武](https://sny0.com/parry-and-slash-3d/kitsuneame/?view=form)　｜　[梟と一騎打ち](https://sny0.com/parry-and-slash-3d/kitsuneame/?duel=owl)　｜　[天鯨の鎖](https://sny0.com/parry-and-slash-3d/kitsuneame/?duel=whale)　｜　スマホ横持ち・PC対応
 
 [![霧の湖畔の旅人と章選択画面](title.png)](https://sny0.com/parry-and-slash-3d/kitsuneame/)
 
@@ -54,7 +54,7 @@
 
 錨を越えたら、空中で銛を弾くと一度だけ斬り上げられます。弾いた指をそのまま右上に滑らせても、少し構えてから斬っても大丈夫です。キーボードなら ↑ で跳び、Space で弾き、↑ か → で斬り上がります。斬り損ねても断った鎖は戻りません。第二幕で力尽きたら「ボスから」で再挑戦できます。
 
-タイトルの「演武」では、走り、弾き、斬撃の動きをゆっくり再生できます。剣士を左右にドラッグすると、好きな角度から見られます。
+[演武](https://sny0.com/parry-and-slash-3d/kitsuneame/?view=form)では「走り」「跳躍」「弾き」「斬撃」を選ぶと、その瞬間で止まります。剣士を左右にドラッグして回転し、タップで再生します。「等速」を押すと半速、さらに押すと4分の1速になります。PCでは左右キーで1コマずつ送れます。
 
 <img src="qr.png" alt="スマホで狐雨を開くQRコード" width="165" height="165">
 
